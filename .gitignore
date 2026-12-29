@@ -1,7 +1,6 @@
-target/
-data/
-.env
-*.log
+# ==========================================
+# FOLIO LIBRARY MANAGEMENT SYSTEM
+# ==========================================
 
 # Maven build files
 target/
@@ -11,8 +10,10 @@ target/
 # Environment variables and secrets
 .env
 .env.*
-!.env.example
 *.env
+!.env.example
+
+# Sensitive configuration
 secrets/
 credentials/
 application-local.properties
@@ -61,3 +62,7 @@ desktop.ini
 # Old offline dependencies
 runtime/
 
+# Temporary files
+*.swp
+*.swo
+*~
