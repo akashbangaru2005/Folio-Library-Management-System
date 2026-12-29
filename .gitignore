@@ -1,0 +1,63 @@
+target/
+data/
+.env
+*.log
+
+# Maven build files
+target/
+*.class
+*.war
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.env
+secrets/
+credentials/
+application-local.properties
+application-secret.properties
+
+# Database files
+data/
+*.mv.db
+*.trace.db
+*.h2.db
+*.db
+*.sqlite
+
+# Log files
+*.log
+logs/
+
+# VS Code
+.vscode/
+
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Eclipse
+.classpath
+.project
+.settings/
+
+# Backup files
+backup_*/
+*.bak
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Certificates and private keys
+*.pem
+*.key
+*.p12
+*.jks
+
+# Old offline dependencies
+runtime/
+

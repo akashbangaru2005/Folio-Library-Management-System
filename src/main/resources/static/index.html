@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Basic Configuration -->
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width,
+                 initial-scale=1.0,
+                 viewport-fit=cover"
+    >
+
+    <!-- Mobile Browser Theme -->
+
+    <meta
+        name="theme-color"
+        content="#141638"
+    >
+
+    <meta
+        name="color-scheme"
+        content="dark"
+    >
+
+    <!-- Application Information -->
+
+    <meta
+        name="application-name"
+        content="Folio"
+    >
+
+    <meta
+        name="description"
+        content="Folio Campus Library Management System.
+                 Search books, manage borrowing,
+                 issue books and collect returns."
+    >
+
+    <!-- Mobile App Configuration -->
+
+    <meta
+        name="mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-capable"
+        content="yes"
+    >
+
+    <meta
+        name="apple-mobile-web-app-status-bar-style"
+        content="black-translucent"
+    >
+
+    <meta
+        name="apple-mobile-web-app-title"
+        content="Folio"
+    >
+
+    <!-- Application Title -->
+
+    <title>Folio | Library Management System</title>
+
+    <!-- Inline Book Favicon -->
+
+    <link
+        rel="icon"
+        type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23141638'/%3E%3Cpath d='M50 32 Q32 20 14 28 V76 Q32 68 50 80 Q68 68 86 76 V28 Q68 20 50 32 V80' fill='none' stroke='%23d5c6ff' stroke-width='6' stroke-linejoin='round'/%3E%3C/svg%3E"
+    >
+
+    <!-- Main Stylesheet -->
+
+    <link
+        rel="stylesheet"
+        href="/style.css"
+    >
+
+    <!-- Additional UI Configuration -->
+
+    <style>
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            min-height: 100vh;
+            min-height: 100dvh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        button,
+        a,
+        input,
+        select {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Application loading screen */
+
+        .folio-loading {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 18px;
+            background: rgba(10, 12, 35, 0.32);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            pointer-events: none;
+        }
+
+        .folio-loading-icon {
+            width: 72px;
+            height: 72px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.30);
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.20);
+            animation: folioFloat 2s ease-in-out infinite;
+        }
+
+        .folio-loading-icon svg {
+            width: 40px;
+            height: 40px;
+            color: #d5c6ff;
+        }
+
+        .folio-loading-title {
+            font-family: Georgia, serif;
+            font-size: 38px;
+            font-weight: 600;
+            letter-spacing: -1px;
+            color: white;
+        }
+
+        .folio-loading-description {
+            color: rgba(255, 255, 255, 0.75);
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .folio-loading-dots {
+            display: flex;
+            gap: 8px;
+            margin-top: 8px;
+        }
+
+        .folio-loading-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #d5c6ff;
+            animation: folioPulse 1.2s ease-in-out infinite;
+        }
+
+        .folio-loading-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .folio-loading-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes folioFloat {
+
+            0%, 100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes folioPulse {
+
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.2);
+            }
+        }
+
+        /* Custom scrollbar */
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(213, 198, 255, 0.35);
+            border-radius: 20px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(213, 198, 255, 0.65);
+        }
+
+        /* Mobile input and dialog improvements */
+
+        @media (max-width: 768px) {
+
+            input,
+            select,
+            textarea {
+                font-size: 16px;
+            }
+
+            dialog {
+                max-height: 88vh;
+                max-height: 88dvh;
+                overflow-y: auto;
+                overscroll-behavior: contain;
+            }
+        }
+
+        /* Accessibility */
+
+        @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .folio-loading-icon,
+            .folio-loading-dots span {
+                animation: none;
+            }
+        }
+
+    </style>
+
+    <!-- Main JavaScript -->
+
+    <script defer src="/app.js?v=2.0"></script>
+
+</head>
+
+<body>
+
+    <!-- Animated Glassmorphism Background -->
+
+    <div class="scene" aria-hidden="true"></div>
+
+    <!-- Main Application Container -->
+
+    <main>
+
+        <!-- Automatically replaced by app.js -->
+
+        <div class="folio-loading" role="status">
+
+            <div class="folio-loading-icon">
+
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+
+                    <path
+                        d="M12 6
+                           Q7 3 2 5
+                           V19
+                           Q7 17 12 20
+                           Q17 17 22 19
+                           V5
+                           Q17 3 12 6
+                           V20"
+                    />
+
+                </svg>
+
+            </div>
+
+            <div class="folio-loading-title">
+                Folio
+            </div>
+
+            <div class="folio-loading-description">
+                Campus Library
+            </div>
+
+            <div class="folio-loading-dots">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Popup Dialog -->
+
+    <dialog aria-label="Library action"></dialog>
+
+    <!-- Notification Messages -->
+
+    <div
+        id="toast"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+    ></div>
+
+    <!-- JavaScript Disabled Message -->
+
+    <noscript>
+
+        <style>
+            .folio-loading {
+                display: none;
+            }
+        </style>
+
+        <div
+            style="
+                padding: 30px;
+                text-align: center;
+                color: white;
+            "
+        >
+            Please enable JavaScript to use Folio
+            Library Management System.
+        </div>
+
+    </noscript>
+
+    <!-- Loading Error Recovery -->
+
+    <script>
+
+        window.setTimeout(function () {
+
+            const loading = document.querySelector(
+                ".folio-loading"
+            );
+
+            if (loading) {
+
+                loading.style.pointerEvents = "auto";
+
+                loading.innerHTML = `
+                    <div class="folio-loading-title">
+                        Folio
+                    </div>
+
+                    <p style="
+                        text-align:center;
+                        padding:20px;
+                        color:white;
+                    ">
+                        Unable to load the library.
+                        Please check your server connection.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="primary"
+                        onclick="window.location.reload()"
+                    >
+                        Try Again
+                    </button>
+                `;
+            }
+
+        }, 15000);
+
+    </script>
+
+</body>
+
+</html>
